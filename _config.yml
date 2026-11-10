@@ -179,3 +179,4 @@ exclude:
   - lefthook.yml
   - .claude/
   - print-test-results/
+  - assets/concepts/pole-sensible/  # unpublished concept dossier (kept in repo)
