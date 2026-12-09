@@ -132,7 +132,7 @@ permalink: /works/
 - `works` — Portfolio works grid and index (portfolio.js, portfolio-filter-nav.js, etc.)
 - `gallery` — Fine art gallery (gallery-qrcode.js, gallery-hearts.js, artwork-inquiry.js)
 - `bio` — Bio/CV page (bio-section-nav.js, bio-links-qrcode.js, iframe-print-qrcode.js — needed for the intro video's print fallback)
-- `bio-gallery` — Bio gallery/press photos (bio-gallery-qrcode.js, bio-links-qrcode.js)
+- `bio-gallery` — Bio gallery/press photos (bio-gallery-qrcode.js, bio-gallery-copy.js, bio-links-qrcode.js)
 - `contact` — Contact form (newsletter-form.js, contact-social-qrcodes.js)
 - `events` — Events calendar (events-year-nav.js, events-description.js, events-tickets-qrcode.js)
 - *(omit field)* — Pages with no page-specific scripts (privacy.markdown loads universal scripts only)
@@ -160,6 +160,11 @@ The bio gallery displays press and media-use photos with both web and high-resol
    - Both pages must include `description:` field for SEO meta descriptions
 4. All UI strings auto-translate via `_data/translations.yml` under `bio_gallery` section
 5. Captions (photographer names, locations) are proper nouns — not translated between languages
+
+**Press bios (below the photos):**
+- Ready-to-use third-person bios (~15 / ~100 / ~200 words) live in the `press_bios:` front matter list of each page — EN texts in `_pages/bio-gallery.markdown`, FR texts in `_pages/fr-bio-gallery.markdown`. Order: shortest first. Markdown allowed (`*italics*` for work titles, blank line = new paragraph).
+- The word count label is computed automatically (Liquid `number_of_words`) — just edit the text. Keep EN and FR versions in sync, and keep the career order (new media artist → composer → performer).
+- Each bio has a "Copy" button (`assets/js/bio-gallery-copy.js`, copies plain text); buttons only appear when JavaScript is available and are hidden in print. UI strings: `bio_gallery.bios_*` in `_data/translations.yml`.
 
 **Features:**
 - Web grid: 4-column square crop (responsive to 2-column at 900px, 1-column at 480px)

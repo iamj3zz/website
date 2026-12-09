@@ -136,12 +136,98 @@
   }
 }
 
+/* ------------------------------------------------------------
+   Press bios — ready-to-use biographies with copy buttons
+   ------------------------------------------------------------ */
+.press-bios {
+  max-width: 760px;
+  margin: 60px auto 0;
+}
+
+.press-bios-title {
+  font-size: 16px;
+  font-weight: normal;
+  color: var(--color-text);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin: 0 0 12px 0;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--color-border-strong);
+}
+
+.press-bios-intro {
+  font-size: 14px;
+  color: var(--color-text-secondary);
+  margin: 0 0 30px 0;
+}
+
+.press-bio {
+  margin-bottom: 30px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.press-bio:last-of-type {
+  border-bottom: none;
+}
+
+.press-bio-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.press-bio-count {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--color-text-secondary);
+}
+
+.press-bio-copy {
+  font: inherit;
+  font-size: 12px;
+  color: var(--color-text-secondary);
+  background: none;
+  border: 1px solid var(--color-border);
+  padding: 4px 12px;
+  cursor: pointer;
+  transition: color 0.2s, border-color 0.2s;
+
+  &:hover,
+  &:focus-visible,
+  &.is-copied {
+    color: var(--color-text);
+    border-color: var(--color-text);
+  }
+}
+
+.press-bio-text p {
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--color-text);
+  margin: 0 0 12px 0;
+}
+
+.press-bio-text p:last-child {
+  margin-bottom: 0;
+}
+
+@media (max-width: 480px) {
+  .press-bios-title {
+    font-size: 14px;
+  }
+}
+
 @media print {
   .gallery-download-link {
     display: none;
   }
 
   /* Hide web-only elements */
+  .press-bio-copy,
   .download-instructions,
   .bio-gallery-intro > p {
     display: none !important;
@@ -225,5 +311,19 @@
 
   .gallery-qr-helper {
     display: none !important;
+  }
+
+  /* Press bios: keep each bio on one page, compact type */
+  .press-bios {
+    margin-top: 30px;
+  }
+
+  .press-bio {
+    page-break-inside: avoid;
+  }
+
+  .press-bio-text p {
+    font-size: 10pt;
+    line-height: 1.5;
   }
 }

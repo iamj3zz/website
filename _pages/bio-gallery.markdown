@@ -14,6 +14,8 @@ links:
   #   url: /assets/bio/press-kit.pdf
   - title: Pictures
     url: /bio-gallery/
+  - title: Bios
+    url: /bio-gallery/#press-bios
   - title: IMDb
     url: https://www.imdb.com/name/nm6903099/
 gallery_images:
@@ -41,6 +43,20 @@ gallery_images:
   - filename: photo-22.jpg
     hires: photo-22-hires.jpg
     caption: "J3ZZ by Olivier Padre, at Nuit des musiques experimentales festival, Saint-Paul - Réunion Island, 2023"
+# Ready-to-use press bios (third person), shortest first.
+# Word counts shown on the page are computed automatically — just edit the text.
+# Markdown is allowed (*italics* for titles; blank line = new paragraph).
+press_bios:
+  - text: |-
+      J3ZZ is a new media artist, composer and violinist from Réunion Island working with living systems.
+  - text: |-
+      J3ZZ is a French new media artist, composer and violinist from Réunion Island. After a decade on stage and in film scoring, he moved towards sensor-driven installations where sound, light and living systems converge. His work captures the bioelectrical signals of plants and turns them into music and generative visuals in real time. His immersive audiovisual performance *Racines & Résonances* has toured Hungary, Réunion Island, Mauritius and France since 2019, and his installations have been shown in Debrecen (Hungary), Budapest (Hungary) and Nicosia (Cyprus). Every work is human-made, without generative AI.
+  - text: |-
+      J3ZZ is a French new media artist, composer and violinist from Réunion Island. Trained as a violinist and shaped by a decade of live performance and cross-cultural collaboration across Europe, he moved through film scoring and stage composition towards immersive, sensor-driven installations where sound, light and living systems converge.
+
+      At the heart of his practice is biosonification: bioelectrical sensors pick up the signals of plants and turn them in real time into music and generative visuals. His immersive audiovisual performance *Racines & Résonances* has toured Hungary, Réunion Island, Mauritius and France since 2019, and his *Biosonification Workshops* invite audiences from schoolchildren to festival-goers to compose with plants. His installations include *IRIS* at the Csokonai Theatre in Debrecen (Hungary), *Unbalanced Forces* at Lábor Gallery in Budapest (Hungary) and *Park in Progress* in the UN buffer zone in Nicosia (Cyprus).
+
+      His tools are built around each project: modular synthesis, ambisonics, Max/MSP, TouchDesigner and a sensor-augmented violin that serves as both instrument and controller. He also composes for film and stage, and performs as a violinist, electronic musician and laserist. Every work is human-made, without generative AI.
 ---
 
 {% assign _lang = page.lang | default: 'en' %}
@@ -87,6 +103,25 @@ gallery_images:
     {% endfor %}
   </div>
   </div>
+
+  {% if page.press_bios %}
+  <div class="press-bios" id="press-bios">
+    <h2 class="press-bios-title">{{ _trans.bio_gallery.bios_title[_lang] }}</h2>
+    <p class="press-bios-intro">{{ _trans.bio_gallery.bios_intro[_lang] }}</p>
+    {% for bio in page.press_bios %}
+    {% comment %} Word count: standalone punctuation (French " : ") is not a word {% endcomment %}
+    {% assign _words = bio.text | replace: ' : ', ' ' | replace: ' ; ', ' ' | strip_html | number_of_words %}
+    <div class="press-bio">
+      <div class="press-bio-header">
+        <span class="press-bio-count" id="press-bio-count-{{ forloop.index }}">{{ _words }} {{ _trans.bio_gallery.bios_words[_lang] }}</span>
+        <button type="button" class="press-bio-copy" aria-describedby="press-bio-count-{{ forloop.index }}" data-copy-label="{{ _trans.bio_gallery.bios_copy[_lang] }}" data-copied-label="{{ _trans.bio_gallery.bios_copied[_lang] }}" hidden>{{ _trans.bio_gallery.bios_copy[_lang] }}</button>
+      </div>
+      <div class="press-bio-text">{{ bio.text | markdownify }}</div>
+    </div>
+    {% endfor %}
+    <p class="visually-hidden" aria-live="polite" data-press-bio-status></p>
+  </div>
+  {% endif %}
 
   <div class="bio-gallery-note">
     <p>{{ _trans.bio_gallery.contact_note[_lang] }} <a href="mailto:contact@j3zz.com">contact@j3zz.com</a></p>

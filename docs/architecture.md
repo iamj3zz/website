@@ -85,7 +85,7 @@ order: 29  # Displayed after works with order 30+, before works with order 28-
   - **Universal** (loaded on all pages): `cookie-consent.js`, `utils.js`, `back-to-top.js`, `lightbox.js`, `navigation.js`, `qrcode.min.js`, `print-header-qrcode.js`
   - **Works pages** (`/works/`, `/`): `portfolio.js`, `portfolio-scroll-overlay.js`, `portfolio-filter-nav.js`, `works-qrcode.js`
   - **Gallery pages** (`/gallery/`): `gallery-qrcode.js`, `gallery-hearts.js`, `artwork-inquiry.js`
-  - **Bio pages** (`/bio/`, `/bio-gallery/`): `bio-links-qrcode.js`, `bio-section-nav.js` (bio only), `bio-gallery-qrcode.js` (bio-gallery only)
+  - **Bio pages** (`/bio/`, `/bio-gallery/`): `bio-links-qrcode.js`, `bio-section-nav.js` (bio only), `bio-gallery-qrcode.js` + `bio-gallery-copy.js` (bio-gallery only)
   - **Contact pages** (`/contact/`): `contact-social-qrcodes.js`, `newsletter-form.js`
   - **Events pages** (`/events/`): `events-tickets-qrcode.js`, `events-description.js`, `events-year-nav.js`
   - **Third-party**: `qrcode.min.js` (QR code generation library)

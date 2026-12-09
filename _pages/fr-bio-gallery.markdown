@@ -14,6 +14,8 @@ links:
   #   url: /assets/bio/press-kit.pdf
   - title: Photos
     url: /fr/bio-gallery/
+  - title: Bios
+    url: /fr/bio-gallery/#press-bios
   - title: IMDb
     url: https://www.imdb.com/name/nm6903099/
 gallery_images:
@@ -41,6 +43,20 @@ gallery_images:
   - filename: photo-22.jpg
     hires: photo-22-hires.jpg
     caption: "J3ZZ par Olivier Padre, au festival Nuit des musiques expérimentales, Saint-Paul - Île de la Réunion, 2023"
+# Biographies presse prêtes à l'emploi (troisième personne), de la plus courte à la plus longue.
+# Le nombre de mots affiché est calculé automatiquement — il suffit de modifier le texte.
+# Markdown autorisé (*italique* pour les titres ; ligne vide = nouveau paragraphe).
+press_bios:
+  - text: |-
+      J3ZZ est un artiste des nouveaux médias, compositeur et violoniste réunionnais travaillant avec le vivant.
+  - text: |-
+      J3ZZ est un artiste des nouveaux médias, compositeur et violoniste français originaire de La Réunion. Après une décennie de scène et de musique de film, sa pratique s'est tournée vers des installations pilotées par des capteurs, où le son, la lumière et le vivant se rencontrent. Il capte les signaux bioélectriques des plantes et les transforme en temps réel en musique et en visuels génératifs. Sa performance audiovisuelle immersive *Racines & Résonances* tourne en Hongrie, à La Réunion, à Maurice et en France depuis 2019, et ses installations ont été présentées à Debrecen (Hongrie), Budapest (Hongrie) et Nicosie (Chypre). Chaque œuvre est faite main, sans IA générative.
+  - text: |-
+      J3ZZ est un artiste des nouveaux médias, compositeur et violoniste français originaire de La Réunion. Formé au violon et façonné par une décennie de scène et de collaborations interculturelles à travers l'Europe, il est passé par la musique de film et la composition pour la scène avant de se tourner vers des installations immersives pilotées par des capteurs, où le son, la lumière et le vivant se rencontrent.
+
+      Au cœur de sa pratique se trouve la biosonification : des capteurs bioélectriques enregistrent les signaux des plantes et les transforment en temps réel en musique et en visuels génératifs. Sa performance audiovisuelle immersive *Racines & Résonances* tourne en Hongrie, à La Réunion, à Maurice et en France depuis 2019, et ses *Ateliers de Biosonification* invitent des publics variés, des enfants des écoles aux festivaliers, à composer avec les plantes. Parmi ses installations figurent *IRIS* au théâtre Csokonai de Debrecen (Hongrie), *Unbalanced Forces* à la galerie Lábor de Budapest (Hongrie) et *Park in Progress* dans la zone tampon de l'ONU à Nicosie (Chypre).
+
+      Ses outils sont assemblés autour de chaque projet : synthèse modulaire, ambisonie, Max/MSP, TouchDesigner et un violon augmenté de capteurs, à la fois instrument et contrôleur. Il compose également pour le cinéma et la scène, et se produit comme violoniste, musicien électronique et laseriste. Chaque œuvre est faite main, sans IA générative.
 ---
 
 {% assign _lang = page.lang | default: 'en' %}
@@ -87,6 +103,25 @@ gallery_images:
     {% endfor %}
   </div>
   </div>
+
+  {% if page.press_bios %}
+  <div class="press-bios" id="press-bios">
+    <h2 class="press-bios-title">{{ _trans.bio_gallery.bios_title[_lang] }}</h2>
+    <p class="press-bios-intro">{{ _trans.bio_gallery.bios_intro[_lang] }}</p>
+    {% for bio in page.press_bios %}
+    {% comment %} Word count: standalone punctuation (French " : ") is not a word {% endcomment %}
+    {% assign _words = bio.text | replace: ' : ', ' ' | replace: ' ; ', ' ' | strip_html | number_of_words %}
+    <div class="press-bio">
+      <div class="press-bio-header">
+        <span class="press-bio-count" id="press-bio-count-{{ forloop.index }}">{{ _words }} {{ _trans.bio_gallery.bios_words[_lang] }}</span>
+        <button type="button" class="press-bio-copy" aria-describedby="press-bio-count-{{ forloop.index }}" data-copy-label="{{ _trans.bio_gallery.bios_copy[_lang] }}" data-copied-label="{{ _trans.bio_gallery.bios_copied[_lang] }}" hidden>{{ _trans.bio_gallery.bios_copy[_lang] }}</button>
+      </div>
+      <div class="press-bio-text">{{ bio.text | markdownify }}</div>
+    </div>
+    {% endfor %}
+    <p class="visually-hidden" aria-live="polite" data-press-bio-status></p>
+  </div>
+  {% endif %}
 
   <div class="bio-gallery-note">
     <p>{{ _trans.bio_gallery.contact_note[_lang] }} <a href="mailto:contact@j3zz.com">contact@j3zz.com</a></p>
